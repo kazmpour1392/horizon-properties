@@ -1,0 +1,31 @@
+const properties=[
+["Lakeside Modern Villa","Austin, Texas, USA",2.35,"Villa","assets/04_featured_properties.jpg","A serene modern residence with generous glass walls and refined indoor-outdoor living."],
+["Pacific Glass House","Malibu, California, USA",4.8,"House","assets/02_header_hero.jpg","An architectural coastal home designed to frame its remarkable surroundings."],
+["Desert Horizon Estate","Scottsdale, Arizona, USA",3.15,"Residence","assets/03_about_us.jpg","A calm desert retreat with expansive entertaining spaces."],
+["Oceanfront Residence","Miami, Florida, USA",5.2,"Residence","assets/01_full_reference.jpg","A contemporary home with elegant proportions and a relaxed coastal atmosphere."],
+["Modern Hillside Retreat","Los Angeles, California, USA",3.75,"House","assets/02_header_hero.jpg","A private hillside setting paired with clean contemporary architecture."],
+["Palm Garden Residence","Beverly Hills, California, USA",6.4,"Residence","assets/03_about_us.jpg","A distinguished residence surrounded by lush landscaped gardens."],
+["Contemporary Lake House","Lake Tahoe, Nevada, USA",2.95,"House","assets/04_featured_properties.jpg","A warm, modern escape with a strong connection to the landscape."],
+["Architectural Downtown Penthouse","Austin, Texas, USA",1.85,"Penthouse","assets/01_full_reference.jpg","A refined city residence with considered details and expansive views."]
+];
+const money=n=>'$'+n.toFixed(2)+' Million';
+function card(p,listing=false){return `<article class="${listing?'listing-card':'property-card'}" tabindex="0" role="button" aria-label="View ${p[0]}" data-property="${properties.indexOf(p)}"><img loading="lazy" src="${p[4]}" alt="${p[0]}"><${listing?'div':'div'} ${listing?'':'class="property-overlay"'}><h3>${p[0]}</h3><p>⌖ ${p[1]}</p><strong>${money(p[2])}</strong></div></article>`}
+const featured=document.getElementById('featuredTrack');
+featured.innerHTML=properties.slice(0,6).map(p=>card(p)).join('');
+const grid=document.getElementById('listingGrid'),count=document.getElementById('resultsCount');
+function renderListings(){const q=document.getElementById('searchInput').value.toLowerCase(),type=document.getElementById('typeFilter').value,max=Number(document.getElementById('priceFilter').value);const found=properties.filter(p=>(p[0]+' '+p[1]).toLowerCase().includes(q)&&(!type||p[3]===type)&&p[2]<=max);grid.innerHTML=found.map(p=>card(p,true)).join('');count.textContent=`Showing ${found.length} of ${properties.length} properties`;grid.querySelectorAll('[data-property]').forEach(bindCard)}
+function openProperty(index){const p=properties[index];if(!p)return;document.getElementById('modalImage').src=p[4];document.getElementById('modalImage').alt=p[0];document.getElementById('modalTitle').textContent=p[0];document.getElementById('modalLocation').textContent='⌖ '+p[1];document.getElementById('modalPrice').textContent=money(p[2]);document.getElementById('modalDesc').textContent=p[5];const modal=document.getElementById('propertyModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeModal(){const m=document.getElementById('propertyModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function bindCard(el){const go=()=>openProperty(Number(el.dataset.property));el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+featured.querySelectorAll('[data-property]').forEach(bindCard);renderListings();
+['searchInput','typeFilter','priceFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderListings));
+document.getElementById('clearFilters').addEventListener('click',()=>{document.getElementById('searchInput').value='';document.getElementById('typeFilter').value='';document.getElementById('priceFilter').value='99';renderListings()});
+document.getElementById('prev').onclick=()=>featured.scrollBy({left:-featured.clientWidth*.75,behavior:'smooth'});document.getElementById('next').onclick=()=>featured.scrollBy({left:featured.clientWidth*.75,behavior:'smooth'});
+document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeModal));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const toggle=document.getElementById('menuToggle'),nav=document.getElementById('nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
+const header=document.getElementById('header');window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,video=document.getElementById('heroVideo'),hero=document.querySelector('.hero-scroll'),loader=document.getElementById('videoLoader');let duration=0,raf=0,lastTime=-1,ready=false;
+if(!reduced){video.addEventListener('loadedmetadata',()=>{duration=video.duration;ready=true;video.classList.add('ready');loader.classList.remove('show');updateVideo()});video.addEventListener('waiting',()=>loader.classList.add('show'));video.addEventListener('canplay',()=>loader.classList.remove('show'));video.addEventListener('error',()=>{video.style.display='none';loader.textContent='';});video.load();
+function updateVideo(){if(!ready||!duration||raf)return;raf=requestAnimationFrame(()=>{raf=0;const rect=hero.getBoundingClientRect(),scrollable=hero.offsetHeight-innerHeight;const progress=Math.min(1,Math.max(0,-rect.top/scrollable));const target=Math.max(0,Math.min(duration-.04,progress*duration));if(Math.abs(target-lastTime)>.035){video.currentTime=target;lastTime=target;}})}
+window.addEventListener('scroll',updateVideo,{passive:true});window.addEventListener('resize',updateVideo);}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.about,.section-heading,.service,.team-grid article,.cta').forEach(el=>{el.classList.add('reveal');observer.observe(el)});

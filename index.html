@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Horizon Properties — exceptional homes, luxury real estate and thoughtful property investments.">
+<meta name="theme-color" content="#092b4d">
+<title>Horizon Properties | Exceptional Homes & Investments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header" id="header">
+ <a class="brand" href="#home" aria-label="Horizon Properties home"><span class="brand-mark">⌂</span><span>HORIZON<small>PROPERTIES</small></span></a>
+ <nav class="nav" id="nav"><a href="#home">Home</a><a href="#properties">Properties</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+ <a class="header-call" href="tel:+15552467890">↗ <span>(555) 246-7890</span></a>
+ <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+<section class="hero-scroll" id="home">
+ <div class="hero-sticky">
+  <img class="hero-poster" src="assets/02_header_hero.jpg" alt="Luxury modern villa beside an infinity pool">
+  <video id="heroVideo" muted playsinline preload="auto" poster="assets/02_header_hero.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-content"><span class="eyebrow light">A HIGHER STANDARD OF LIVING</span><h1>Discover Exceptional<br>Homes &amp; Investments</h1><p>Premium properties in prime locations. Find your dream home<br class="desktop"> or the perfect investment with confidence.</p><a class="button button-gold" href="#properties">Explore Properties <span>↗</span></a></div>
+  <div class="scroll-hint"><span></span> SCROLL TO EXPLORE</div><div class="video-loader" id="videoLoader">Preparing cinematic experience…</div>
+ </div>
+</section>
+<section class="about section" id="about">
+ <div class="about-copy"><span class="eyebrow">ABOUT US</span><h2>Who We Are</h2><p>At Horizon Properties, we connect people with extraordinary homes and smart investments. Integrity, transparency, and client satisfaction are at the heart of everything we do.</p><a class="button button-navy" href="#contact">Learn More <span>→</span></a></div>
+ <div class="about-visual"><img class="about-main" src="assets/03_about_us.jpg" alt="Contemporary luxury residence"><div class="about-stamp">HORIZON<br><b>EST. 2012</b></div><a class="round-link" href="#services" aria-label="Explore our services">↗</a></div>
+</section>
+<section class="properties section" id="properties">
+ <div class="section-heading"><div><span class="eyebrow">CURATED FOR YOU</span><h2>Featured Properties</h2></div><a class="text-link" href="#discover">View all properties <span>↗</span></a></div>
+ <div class="carousel-wrap"><button class="carousel-arrow prev" id="prev" aria-label="Previous properties">←</button><div class="property-track" id="featuredTrack"></div><button class="carousel-arrow next" id="next" aria-label="Next properties">→</button></div>
+</section>
+<section class="services section" id="services"><div class="section-heading"><div><span class="eyebrow">WHAT WE DO</span><h2>Real Estate, Reimagined.</h2></div><p>Expert guidance at every step of your property journey.</p></div><div class="service-grid">
+ <article class="service"><span>01</span><h3>Luxury Home Sales</h3><p>Discover exceptional residences selected for their design, location and enduring value.</p><a href="#contact">Explore service ↗</a></article>
+ <article class="service"><span>02</span><h3>Property Investment</h3><p>Make informed decisions with insight-led advice and opportunities with potential.</p><a href="#contact">Explore service ↗</a></article>
+ <article class="service"><span>03</span><h3>Property Marketing</h3><p>Thoughtful positioning and elevated presentation that bring the right buyers closer.</p><a href="#contact">Explore service ↗</a></article>
+ <article class="service"><span>04</span><h3>Real Estate Advisory</h3><p>Clear, personal guidance through every detail of a complex property decision.</p><a href="#contact">Explore service ↗</a></article>
+ <article class="service"><span>05</span><h3>Property Valuation</h3><p>Understand the market and your property's place in it with careful analysis.</p><a href="#contact">Explore service ↗</a></article>
+ <article class="service"><span>06</span><h3>Relocation Services</h3><p>A seamless transition to a new home, neighborhood and way of living.</p><a href="#contact">Explore service ↗</a></article>
+</div></section>
+<section class="why section"><div class="why-image"><img src="assets/01_full_reference.jpg" alt="Horizon luxury property collection"></div><div class="why-copy"><span class="eyebrow light">THE HORIZON DIFFERENCE</span><h2>Confidence comes<br>with the right partner.</h2><p>Property is personal. We combine local knowledge, considered advice and a service built around what matters most to you.</p><div class="metrics"><div><b>12+</b><small>Years of insight</small></div><div><b>240+</b><small>Homes represented</small></div><div><b>98%</b><small>Client satisfaction</small></div></div></div></section>
+<section class="team section" id="team"><div class="section-heading"><div><span class="eyebrow">THE PEOPLE BEHIND THE PROPERTY</span><h2>Meet Your Advisors</h2></div><p>Personal service. Professional perspective.</p></div><div class="team-grid">
+ <article><div class="portrait portrait-one">DM</div><h3>Daniel Morgan</h3><p>Managing Director</p></article><article><div class="portrait portrait-two">OC</div><h3>Olivia Carter</h3><p>Luxury Property Advisor</p></article><article><div class="portrait portrait-three">JW</div><h3>James Wilson</h3><p>Investment Consultant</p></article><article><div class="portrait portrait-four">SB</div><h3>Sophia Bennett</h3><p>Senior Property Specialist</p></article>
+</div></section>
+<section class="discover section" id="discover"><div class="section-heading"><div><span class="eyebrow">FIND YOUR PLACE</span><h2>Explore Properties</h2></div><p>Thoughtfully selected homes in sought-after locations.</p></div>
+ <div class="filters"><label>Search<input id="searchInput" type="search" placeholder="Property or location"></label><label>Property type<select id="typeFilter"><option value="">All types</option><option>Villa</option><option>Residence</option><option>Penthouse</option><option>House</option></select></label><label>Maximum price<select id="priceFilter"><option value="99">Any price</option><option value="3">$3M</option><option value="4">$4M</option><option value="5">$5M</option></select></label><button class="button button-navy" id="clearFilters">Reset filters</button></div>
+ <div class="listing-grid" id="listingGrid"></div><p class="results-count" id="resultsCount" aria-live="polite"></p>
+</section>
+<section class="cta section" id="contact"><div class="key-icon">⌑</div><div><span class="eyebrow">LET'S FIND WHAT'S NEXT</span><h2>Ready to Find Your Perfect Property?</h2><p>Let our experts guide you to the right home or investment.</p></div><a class="button button-navy" href="mailto:hello@horizonproperties.example?subject=Property%20enquiry">Get in Touch <span>→</span></a></section>
+</main>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">⌂</span><span>HORIZON<small>PROPERTIES</small></span></a><p>Exceptional homes. Thoughtful investments. A better way to move forward.</p></div><div><h4>Explore</h4><a href="#home">Home</a><a href="#properties">Properties</a><a href="#about">About Us</a></div><div><h4>Discover</h4><a href="#services">Services</a><a href="#team">Our Team</a><a href="#contact">Contact</a></div><div><h4>Get in touch</h4><a href="tel:+15552467890">(555) 246-7890</a><a href="mailto:hello@horizonproperties.example">hello@horizonproperties.example</a><span>By appointment</span></div></div><div class="footer-bottom"><span>© 2026 Horizon Properties. All rights reserved.</span><span>Designed for living well.</span></div></footer>
+<div class="modal" id="propertyModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close aria-label="Close">×</button><img id="modalImage" src="" alt=""><div class="modal-info"><span class="eyebrow">PROPERTY OVERVIEW</span><h2 id="modalTitle"></h2><p id="modalLocation"></p><strong id="modalPrice"></strong><p id="modalDesc">A considered home with exceptional architecture, thoughtful spaces and a beautiful setting.</p><a class="button button-navy" id="modalContact" href="#contact">Enquire about this property →</a></div></div></div>
+<script src="app.js"></script>
+</body></html>
